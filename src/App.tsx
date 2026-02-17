@@ -1,55 +1,38 @@
-import Footer from "./components/Footer"
-import { useState } from "react"
-import Guitar from "./components/Guitar"
-import Header from "./components/Header"
-import { db } from "./data/guitarras"
+import {
+  Header,
+  Hero,
+  Features,
+  MoreInformation,
+  Testimonials,
+} from './components'
 
+function App() {
+  return(
+    <main className='w-93.75 m-auto'>
 
-function App(){
+      <section className='bg-Navy-850 p-6 h-105 relative'>
+        <Header />
+        <img 
+          src="/images/illustration-intro.png" 
+          alt="intro ilustartion" 
+          className='relative z-10 mt-12'
+        />
 
-  const [ guitars] = useState(db)
-  const [cart, setCar] = useState([])
+        <img
+          className='absolute bottom-0 left-0'
+          src="/images/bg-curvy-mobile.svg"
+          alt="bg curvy mobile"
+        />
+      </section>
 
-  const addGuitar = guitar => {
-    console.log('Recibe Guitar', guitar.nombre)
-    const idExist = cart.findIndex(g => g.id === guitar.id)
-    if(idExist === -1){
-      const newCart = [...cart, {
-        ...guitar,
-        cabtidad: 1
-      }]
-      setCard(newCart)
-    }else{
-      const newCart = [...cart]
-      newCart[idExist].cantidad++
-      setCar(newCart)
-    }
-  }
+      <section className='bg-Navy-900 p-6'>
 
-
-  return (
-    <>
-    <Header ></Header>
-
-    <main className="container-xl mt-5">
-        <h2 className="text-center">Nuestra Colección</h2>
-
-        <div className="row mt-5">
-          {
-            guitars.map(guitar => <Guitar 
-              key={ guitar.id }
-              imagen={ guitar.imagen }
-              addGuitar={ addGuitar } 
-              guitar={ guitar } 
-              />)
-          }
-
-        </div>
+      </section>
+        <Hero />
+        <Features />
+        <MoreInformation />
+        <Testimonials />
     </main>
-   <Footer></Footer>
-
-
-    </>
   )
 }
 
