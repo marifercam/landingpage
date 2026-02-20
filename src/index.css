@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 @font-face {
   font-family: "Raleway";
   font-style: normal;
@@ -8,7 +7,6 @@
   font-display: swap;
   src: url("./assets/fonts/Raleway/Raleway-VariableFont_wght.ttf") format("woff2");
 }
-
 
 @font-face {
   font-family: "Open Sans";
@@ -32,7 +30,6 @@
   --font-Open-Sans: "Open Sans";
 }
 
-
-body {
-  @apply font-Open-Sans bg-Navy-850 text-White;
+body{
+  @apply font-Open-Sans bg-Navy-900 text-White
 }
